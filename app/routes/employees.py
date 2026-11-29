@@ -127,7 +127,7 @@ def get_employee_profile(
     thirty_days_ago = today - timedelta(days=30)
 
     # Monthly working & leave breakdown for selected month
-    matrix = get_monthly_attendance_matrix(target_year, target_month, db, search_query=emp_code)
+    matrix = get_monthly_attendance_matrix(target_year, target_month, db, shift_filter="ALL", search_query=emp_code)
     emp_month_rec = next((r for r in matrix.get("records", []) if r.get("emp_code") == emp_code), None)
     monthly_details = {
         "year": target_year,
