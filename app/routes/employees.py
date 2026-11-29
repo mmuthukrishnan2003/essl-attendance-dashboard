@@ -276,6 +276,28 @@ async def upload_employee_photo(
     return {"message": "Photo uploaded successfully", "photo_url": emp.photo_url, "employee": emp.to_dict()}
 
 
+@router.delete("/{emp_code}/photo")
+def reset_employee_photo(emp_code: str, db: Session = Depends(get_db)):
+    """Reset an employee's profile photo back to the default avatar."""
+    emp = db.query(Employee).filter(Employee.emp_code == emp_code).first()
+    if not emp:
+        raise HTTPException(status_code=404, detail="Employee not found")
+
+    if emp.photo_url and emp.photo_url.startswith("/static/uploads/employees/"):
+        filename = os.path.basename(emp.photo_url)
+        file_path = STATIC_DIR / "uploads" / "employees" / filename
+        try:
+            if file_path.exists():
+                file_path.unlink()
+        except Exception as e:
+            logger.warning(f"Could not delete old photo file {file_path}: {e}")
+
+    emp.photo_url = None
+    db.commit()
+    db.refresh(emp)
+    return {"message": "Employee photo reset to default", "employee": emp.to_dict()}
+
+
 @router.delete("/{emp_code}")
 def delete_employee(emp_code: str, db: Session = Depends(get_db)):
     """Permanently delete employee, purge punches/overrides, and prevent biometric device resurrection."""
