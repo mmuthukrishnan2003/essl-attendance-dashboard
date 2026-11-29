@@ -7271,7 +7271,7 @@ async function openEmployeeDetailPage(empCode, year = null, month = null) {
   const titleEl = document.getElementById('topbar-page-title');
   const subEl = document.getElementById('topbar-page-sub');
   if (titleEl) titleEl.textContent = 'Employee Details';
-  if (subEl) subEl.textContent = `Profile, joining info, working month & leave breakdown for #${empCode}`;
+  if (subEl) subEl.textContent = `Profile, working month & leave breakdown for #${empCode}`;
 
   document.querySelectorAll('.nav-tab').forEach(btn => {
     btn.classList.remove('active-tab', 'bg-brand-navy', 'text-white', 'shadow-sm', 'font-bold');
@@ -7361,24 +7361,6 @@ function renderEmployeeDetailView(data) {
       : 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500 border border-slate-200';
   }
 
-  const joinDate = emp.joining_date || emp.created_at || '--';
-  setText('emp-detail-joining', joinDate);
-  setText('emp-detail-tenure', data.tenure_text || '--');
-
-  const emailEl = document.getElementById('emp-detail-email');
-  if (emailEl) {
-    emailEl.textContent = emp.email || 'Not provided';
-    emailEl.href = emp.email ? `mailto:${emp.email}` : '#';
-  }
-
-  const phoneEl = document.getElementById('emp-detail-phone');
-  if (phoneEl) {
-    phoneEl.textContent = emp.phone || 'Not provided';
-    phoneEl.href = emp.phone ? `tel:${emp.phone}` : '#';
-  }
-
-  setText('emp-detail-card-hours', `${emp.card_number || 'No Card'} • ${stats.avg_daily_hours || 0}h/day`);
-
   // Monthly KPIs
   setText('emp-detail-month-sub', `${monthly.month_name || ''} • Working days, leave days, WFH & daily attendance`);
   setText('emp-detail-kpi-working', monthly.working_days ?? '--');
@@ -7386,7 +7368,6 @@ function renderEmployeeDetailView(data) {
   setText('emp-detail-kpi-leave', monthly.absent_count ?? '--');
   setText('emp-detail-kpi-wfh', monthly.wfh_count ?? '--');
   setText('emp-detail-kpi-wo', monthly.wo_count ?? '--');
-  setText('emp-detail-kpi-late-rate', `${monthly.late_count || 0} / ${monthly.attendance_rate || 0}%`);
 
   // Calendar Grid
   const grid = document.getElementById('emp-detail-calendar-grid');
