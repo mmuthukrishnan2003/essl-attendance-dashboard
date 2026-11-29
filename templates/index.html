@@ -1715,6 +1715,15 @@
         <!-- Daily Month Grid -->
         <div>
           <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Daily Attendance Calendar (Click any day to update status)</p>
+          <div class="hidden lg:grid grid-cols-7 gap-2 mb-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div class="py-1 bg-slate-50 rounded-lg border border-slate-200/70">Monday</div>
+            <div class="py-1 bg-slate-50 rounded-lg border border-slate-200/70">Tuesday</div>
+            <div class="py-1 bg-slate-50 rounded-lg border border-slate-200/70">Wednesday</div>
+            <div class="py-1 bg-slate-50 rounded-lg border border-slate-200/70">Thursday</div>
+            <div class="py-1 bg-slate-50 rounded-lg border border-slate-200/70">Friday</div>
+            <div class="py-1 bg-amber-50/70 text-amber-800 rounded-lg border border-amber-200/70">Saturday</div>
+            <div class="py-1 bg-amber-50/70 text-amber-800 rounded-lg border border-amber-200/70">Sunday</div>
+          </div>
           <div id="emp-detail-calendar-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2">
             <!-- Populated dynamically -->
           </div>
@@ -1735,11 +1744,10 @@
                 <th class="px-4 py-3 text-center">First IN</th>
                 <th class="px-4 py-3 text-center">Last OUT</th>
                 <th class="px-4 py-3 text-center">Total Punches</th>
-                <th class="px-4 py-3 text-right">Duration</th>
               </tr>
             </thead>
             <tbody id="emp-detail-history-tbody" class="divide-y divide-slate-100 bg-white">
-              <tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">Loading punch history...</td></tr>
+              <tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">Loading punch history...</td></tr>
             </tbody>
           </table>
         </div>
@@ -3391,7 +3399,7 @@
     </div>
 
 
-  <script src="/static/js/app.js?v=20261129_v4"></script>
+  <script src="/static/js/app.js?v=20261129_v5"></script>
 
 </body>
 

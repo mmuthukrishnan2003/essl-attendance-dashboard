@@ -7374,12 +7374,25 @@ function renderEmployeeDetailView(data) {
   if (grid) {
     const daysMeta = monthly.days_meta || [];
     const daysMap = monthly.days || {};
+    const weekdayFullMap = {
+      Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday',
+      Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday'
+    };
+    const weekdayOffsetMap = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+
     if (daysMeta.length === 0) {
       grid.innerHTML = '<div class="col-span-full text-center text-xs text-slate-400 py-6">No calendar data for this month.</div>';
     } else {
-      grid.innerHTML = daysMeta.map(dm => {
+      const firstWeekday = daysMeta[0].weekday || daysMeta[0].weekday_short || 'Mon';
+      const leadingBlanks = weekdayOffsetMap[firstWeekday] || 0;
+      const blankCells = Array.from({ length: leadingBlanks }, () => '<div class="hidden lg:block"></div>').join('');
+
+      const dayCells = daysMeta.map(dm => {
         const info = daysMap[String(dm.day)] || daysMap[dm.day] || {};
         const st = info.status || (dm.is_weekend ? 'WO' : 'A');
+        const shortWd = dm.weekday || dm.weekday_short || '';
+        const fullWd = weekdayFullMap[shortWd] || shortWd;
+
         let cardCls = 'bg-slate-50 border-slate-200 text-slate-700';
         let badgeCls = 'bg-slate-200 text-slate-700';
         if (st === 'P') {
@@ -7402,14 +7415,16 @@ function renderEmployeeDetailView(data) {
 
         return `
           <div onclick="openChangeStatusModal('${escapeHtml(emp.emp_code)}', '${escapeHtml(emp.name)}', '${escapeHtml(dm.date)}', '${escapeHtml(st)}', '${escapeHtml(info.first_in || '--')}', '${escapeHtml(info.last_out || '--')}')" class="p-2.5 rounded-xl border ${cardCls} hover:shadow-xs transition cursor-pointer">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800">${dm.day} <span class="text-[10px] font-medium text-slate-500">${escapeHtml(dm.weekday_short)}</span></span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeCls}">${escapeHtml(st)}</span>
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-bold text-slate-800 truncate">${dm.day} <span class="text-[10px] font-medium text-slate-500">${escapeHtml(fullWd)}</span></span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold flex-shrink-0 ${badgeCls}">${escapeHtml(st)}</span>
             </div>
             ${inOut}
           </div>
         `;
       }).join('');
+
+      grid.innerHTML = blankCells + dayCells;
     }
   }
 
@@ -7418,17 +7433,25 @@ function renderEmployeeDetailView(data) {
   const histBody = document.getElementById('emp-detail-history-tbody');
   if (histBody) {
     if (history.length === 0) {
-      histBody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">No biometric punches recorded in the last 30 days.</td></tr>';
+      histBody.innerHTML = '<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">No biometric punches recorded in the last 30 days.</td></tr>';
     } else {
-      histBody.innerHTML = history.map(h => `
+      histBody.innerHTML = history.map(h => {
+        let dayLabel = '';
+        try {
+          const dt = new Date(h.date + 'T00:00:00');
+          if (!isNaN(dt.getTime())) {
+            dayLabel = dt.toLocaleDateString('en-US', { weekday: 'long' });
+          }
+        } catch (e) {}
+        return `
         <tr class="hover:bg-slate-50">
-          <td class="px-4 py-2.5 font-mono font-semibold text-slate-800">${escapeHtml(h.date)}</td>
+          <td class="px-4 py-2.5 font-mono font-semibold text-slate-800">${escapeHtml(h.date)}${dayLabel ? ` <span class="font-sans text-[11px] font-normal text-slate-500">(${escapeHtml(dayLabel)})</span>` : ''}</td>
           <td class="px-4 py-2.5 text-center font-mono text-emerald-700">${escapeHtml(h.first_in)} <span class="text-[10px] text-slate-400">(${escapeHtml(h.first_in_device)})</span></td>
           <td class="px-4 py-2.5 text-center font-mono text-blue-700">${escapeHtml(h.last_out)} ${h.last_out !== '--' ? `<span class="text-[10px] text-slate-400">(${escapeHtml(h.last_out_device)})</span>` : ''}</td>
           <td class="px-4 py-2.5 text-center font-semibold text-slate-700">${h.total_punches}</td>
-          <td class="px-4 py-2.5 text-right font-mono font-bold text-slate-800">${escapeHtml(h.duration)}</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
     }
   }
 }
