@@ -77,6 +77,8 @@ class Employee(Base):
     shift_start = Column(String(16), default="09:00")
     shift_end = Column(String(16), default="18:00")
     card_number = Column(String(64), nullable=True)
+    joining_date = Column(String(16), nullable=True)
+    photo_url = Column(String(256), nullable=True)
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=func.now())
 
@@ -94,6 +96,8 @@ class Employee(Base):
             "shift_start": self.shift_start or "09:00",
             "shift_end": self.shift_end or "18:00",
             "card_number": self.card_number or "",
+            "joining_date": self.joining_date or "",
+            "photo_url": self.photo_url or "",
             "is_active": self.is_active,
             "created_at": self.created_at.strftime("%Y-%m-%d") if self.created_at else "",
         }

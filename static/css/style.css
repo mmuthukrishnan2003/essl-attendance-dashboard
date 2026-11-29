@@ -11,6 +11,12 @@ body {
   zoom: 90%;
 }
 
+@media (max-width: 1023px) {
+  body {
+    zoom: 100%;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -43,8 +49,13 @@ body {
   border-color: var(--primary-color) !important;
   font-weight: 700;
 }
-.nav-tab.active-tab span {
+.nav-tab.active-tab span:not(.nav-tab-badge) {
   color: #ffffff !important;
+}
+.nav-tab.active-tab .nav-tab-badge {
+  color: var(--primary-color) !important;
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
 }
 .nav-tab.active-tab svg {
   color: #ffffff !important;
