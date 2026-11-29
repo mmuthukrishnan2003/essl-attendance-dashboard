@@ -79,24 +79,25 @@ def get_dashboard_summary(db: Session = Depends(get_db)):
         _past_trend_cache = {'date': today, 'data': past_trend}
 
     trend = list(_past_trend_cache['data'])
-    # Append today using already calculated daily_stats (sub-second speed!)
-    today_present = daily_stats.get("present_count", daily_stats.get("punched_in_count", 0))
-    today_total = daily_stats.get("total_employees", 0)
-    trend.append({
-        "date": today.strftime("%d %b"),
-        "full_date": today.strftime("%Y-%m-%d"),
-        "day": today.strftime("%a"),
-        "present": today_present,
-        "absent": daily_stats.get("absent_count", max(0, today_total - today_present)),
-        "late": daily_stats.get("late_count", 0),
-        "morning_ot_hours": round(daily_stats.get("total_morning_ot_seconds", 0) / 3600.0, 2),
-        "evening_ot_hours": round(daily_stats.get("total_evening_ot_seconds", 0) / 3600.0, 2),
-        "total_ot_hours": round(daily_stats.get("total_ot_seconds", 0) / 3600.0, 2),
-        "morning_ot_text": daily_stats.get("total_morning_ot_text", "0h 00m"),
-        "evening_ot_text": daily_stats.get("total_evening_ot_text", "0h 00m"),
-        "total_ot_text": daily_stats.get("total_ot_text", "0h 00m"),
-        "overtime_count": daily_stats.get("overtime_employees_count", 0)
-    })
+    # Append today using already calculated daily_stats (sub-second speed!), skipping weekends
+    if today.weekday() not in (5, 6):
+        today_present = daily_stats.get("present_count", daily_stats.get("punched_in_count", 0))
+        today_total = daily_stats.get("total_employees", 0)
+        trend.append({
+            "date": today.strftime("%d %b"),
+            "full_date": today.strftime("%Y-%m-%d"),
+            "day": today.strftime("%a"),
+            "present": today_present,
+            "absent": daily_stats.get("absent_count", max(0, today_total - today_present)),
+            "late": daily_stats.get("late_count", 0),
+            "morning_ot_hours": round(daily_stats.get("total_morning_ot_seconds", 0) / 3600.0, 2),
+            "evening_ot_hours": round(daily_stats.get("total_evening_ot_seconds", 0) / 3600.0, 2),
+            "total_ot_hours": round(daily_stats.get("total_ot_seconds", 0) / 3600.0, 2),
+            "morning_ot_text": daily_stats.get("total_morning_ot_text", "0h 00m"),
+            "evening_ot_text": daily_stats.get("total_evening_ot_text", "0h 00m"),
+            "total_ot_text": daily_stats.get("total_ot_text", "0h 00m"),
+            "overtime_count": daily_stats.get("overtime_employees_count", 0)
+        })
 
     # Today's Overtime Summary (Standard Office Hours: 09:00 AM - 07:00 PM)
     today_overtime = calculate_daily_overtime_summary(target_date=today, db=db)

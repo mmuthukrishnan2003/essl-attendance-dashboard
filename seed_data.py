@@ -78,6 +78,13 @@ def init_db():
                         conn.exec_driver_sql("ALTER TABLE employees ADD COLUMN shift_start VARCHAR(16) DEFAULT '09:00'")
                     if "shift_end" not in existing_cols:
                         conn.exec_driver_sql("ALTER TABLE employees ADD COLUMN shift_end VARCHAR(16) DEFAULT '18:00'")
+                    if "joining_date" not in existing_cols:
+                        conn.exec_driver_sql("ALTER TABLE employees ADD COLUMN joining_date VARCHAR(16)")
+                    if "photo_url" not in existing_cols:
+                        conn.exec_driver_sql("ALTER TABLE employees ADD COLUMN photo_url VARCHAR(256)")
+            else:
+                conn.exec_driver_sql("ALTER TABLE employees ADD COLUMN IF NOT EXISTS joining_date VARCHAR(16)")
+                conn.exec_driver_sql("ALTER TABLE employees ADD COLUMN IF NOT EXISTS photo_url VARCHAR(256)")
     except Exception as e:
         print(f"Migration notice: {e}")
 

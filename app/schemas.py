@@ -51,6 +51,8 @@ class EmployeeCreate(BaseModel):
     shift_start: Optional[str] = "09:00"
     shift_end: Optional[str] = "18:00"
     card_number: Optional[str] = None
+    joining_date: Optional[str] = None
+    photo_url: Optional[str] = None
     is_active: bool = True
 
 
@@ -65,6 +67,8 @@ class EmployeeUpdate(BaseModel):
     shift_start: Optional[str] = None
     shift_end: Optional[str] = None
     card_number: Optional[str] = None
+    joining_date: Optional[str] = None
+    photo_url: Optional[str] = None
     is_active: Optional[bool] = None
 
 

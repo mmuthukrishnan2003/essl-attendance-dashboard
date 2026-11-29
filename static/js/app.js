@@ -2106,24 +2106,35 @@ function renderEmployeesTable(employees) {
 
   const sortedEmps = sortRecordsByName(employees, shiftAssignSortOrder);
 
-  tbody.innerHTML = sortedEmps.map(e => `
+  tbody.innerHTML = sortedEmps.map(e => {
+    const initials = (e.name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+    const avatarHtml = e.photo_url
+      ? `<img src="${escapeHtml(e.photo_url)}" alt="${escapeHtml(e.name)}" class="w-8 h-8 rounded-full object-cover border border-slate-200 flex-shrink-0">`
+      : `<div class="w-8 h-8 rounded-full bg-brand-navy/10 text-brand-navy font-bold text-[11px] flex items-center justify-center flex-shrink-0 border border-brand-navy/20">${escapeHtml(initials)}</div>`;
 
-    <tr class="hover:bg-slate-50 transition">
+    return `
 
-      <td class="px-4 py-3 font-mono font-bold text-slate-800">${e.emp_code}</td>
+    <tr onclick="openEmployeeDetailPage('${escapeHtml(e.emp_code)}')" class="hover:bg-blue-50/50 transition cursor-pointer">
 
-      <td class="px-4 py-3 font-medium text-slate-900">${e.name}</td>
+      <td class="px-4 py-3 font-mono font-bold text-slate-800">${escapeHtml(e.emp_code)}</td>
+
+      <td class="px-4 py-3 font-medium text-slate-900">
+        <div class="flex items-center space-x-2.5">
+          ${avatarHtml}
+          <span class="font-semibold text-brand-navy hover:underline">${escapeHtml(e.name)}</span>
+        </div>
+      </td>
 
 
-      <td class="px-4 py-3 text-slate-600">${e.designation}</td>
+      <td class="px-4 py-3 text-slate-600">${escapeHtml(e.designation)}</td>
 
-      <td class="px-4 py-3 text-center text-[11px] font-mono text-slate-600">${e.shift_start} - ${e.shift_end}</td>
+      <td class="px-4 py-3 text-center text-[11px] font-mono text-slate-600">${escapeHtml(e.shift_start)} - ${escapeHtml(e.shift_end)}</td>
 
       <td class="px-4 py-3 text-slate-500 text-[11px]">
 
-        <div>${e.email || '--'}</div>
+        <div>${escapeHtml(e.email || '--')}</div>
 
-        <div>${e.phone || ''}</div>
+        <div>${escapeHtml(e.phone || '')}</div>
 
       </td>
 
@@ -2137,17 +2148,20 @@ function renderEmployeesTable(employees) {
 
       </td>
 
-      <td class="px-4 py-3 text-right space-x-2">
+      <td class="px-4 py-3 text-right space-x-2" onclick="event.stopPropagation()">
 
-        <button onclick="editEmployee('${e.emp_code}')" class="text-xs font-semibold text-brand-navy hover:underline">Edit</button>
+        <button onclick="openEmployeeDetailPage('${escapeHtml(e.emp_code)}')" class="text-xs font-semibold text-emerald-700 hover:underline">View</button>
 
-        <button onclick="deleteEmployee('${e.emp_code}')" class="text-xs font-semibold text-rose-600 hover:underline">Delete</button>
+        <button onclick="editEmployee('${escapeHtml(e.emp_code)}')" class="text-xs font-semibold text-brand-navy hover:underline">Edit</button>
+
+        <button onclick="deleteEmployee('${escapeHtml(e.emp_code)}')" class="text-xs font-semibold text-rose-600 hover:underline">Delete</button>
 
       </td>
 
     </tr>
 
-  `).join('');
+  `;
+  }).join('');
 
 }
 
@@ -2219,6 +2233,9 @@ function openAddEmployeeModal() {
 
   document.getElementById('employee-form').reset();
 
+  const joinEl = document.getElementById('emp-form-joining-date');
+  if (joinEl) joinEl.value = new Date().toISOString().slice(0, 10);
+
   openModal('modal-employee');
 
 }
@@ -2258,6 +2275,9 @@ function editEmployee(empCode) {
   document.getElementById('emp-form-shift-start').value = emp.shift_start || '09:00';
 
   document.getElementById('emp-form-shift-end').value = emp.shift_end || '18:00';
+
+  const joinEl = document.getElementById('emp-form-joining-date');
+  if (joinEl) joinEl.value = emp.joining_date || emp.created_at || '';
 
   document.getElementById('emp-form-card').value = emp.card_number || '';
 
@@ -2337,6 +2357,8 @@ async function submitEmployeeForm(event) {
 
     card_number: document.getElementById('emp-form-card').value.trim() || null,
 
+    joining_date: document.getElementById('emp-form-joining-date')?.value || null,
+
     is_active: true
 
   };
@@ -2389,7 +2411,11 @@ async function submitEmployeeForm(event) {
 
     showToast(`Employee ${payload.name} saved successfully`, 'success');
 
-    loadEmployeesData();
+    await loadEmployeesData();
+
+    if (currentDetailEmpCode === empCode && !document.getElementById('view-employee-detail')?.classList.contains('hidden')) {
+      openEmployeeDetailPage(empCode, currentDetailYear, currentDetailMonth);
+    }
 
 
 
@@ -7215,4 +7241,245 @@ function silentRefreshActiveTab() {
   } else if (currentTab === 'monthly') {
     loadMonthlyAttendance();
   }
+}
+
+
+// ================= EMPLOYEE DETAILS PAGE =================
+
+let currentDetailEmpCode = null;
+let currentDetailYear = new Date().getFullYear();
+let currentDetailMonth = new Date().getMonth() + 1;
+
+async function openEmployeeDetailPage(empCode, year = null, month = null) {
+  if (!empCode) return;
+  currentDetailEmpCode = empCode;
+  const now = new Date();
+  currentDetailYear = year || now.getFullYear();
+  currentDetailMonth = month || (now.getMonth() + 1);
+
+  // Sync month/year dropdowns
+  const mSel = document.getElementById('emp-detail-month-select');
+  const ySel = document.getElementById('emp-detail-year-select');
+  if (mSel) mSel.value = String(currentDetailMonth);
+  if (ySel) ySel.value = String(currentDetailYear);
+
+  // Switch visible tab view without altering sidebar highlight away from Employees
+  document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+  const detailView = document.getElementById('view-employee-detail');
+  if (detailView) detailView.classList.remove('hidden');
+
+  const titleEl = document.getElementById('topbar-page-title');
+  const subEl = document.getElementById('topbar-page-sub');
+  if (titleEl) titleEl.textContent = 'Employee Details';
+  if (subEl) subEl.textContent = `Profile, joining info, working month & leave breakdown for #${empCode}`;
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.classList.remove('active-tab', 'bg-brand-navy', 'text-white', 'shadow-sm', 'font-bold');
+    btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'hover:text-slate-900', 'font-medium');
+  });
+  const empTabBtn = document.getElementById('tab-btn-employees');
+  if (empTabBtn) {
+    empTabBtn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'hover:text-slate-900', 'font-medium');
+    empTabBtn.classList.add('active-tab', 'bg-brand-navy', 'text-white', 'shadow-sm', 'font-bold');
+  }
+
+  toggleMobileSidebar(false);
+  await loadEmployeeDetailData();
+}
+
+async function loadEmployeeDetailData() {
+  if (!currentDetailEmpCode) return;
+  try {
+    const url = `/api/employees/${encodeURIComponent(currentDetailEmpCode)}?year=${currentDetailYear}&month=${currentDetailMonth}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Failed to load employee details');
+    const data = await res.json();
+    renderEmployeeDetailView(data);
+  } catch (err) {
+    showToast(err.message || 'Error loading employee details', 'error');
+  }
+}
+
+function loadEmployeeDetailMonth() {
+  const mSel = document.getElementById('emp-detail-month-select');
+  const ySel = document.getElementById('emp-detail-year-select');
+  if (mSel) currentDetailMonth = parseInt(mSel.value, 10) || currentDetailMonth;
+  if (ySel) currentDetailYear = parseInt(ySel.value, 10) || currentDetailYear;
+  loadEmployeeDetailData();
+}
+
+function navigateEmployeeDetailMonth(delta) {
+  let m = currentDetailMonth + delta;
+  let y = currentDetailYear;
+  if (m < 1) { m = 12; y -= 1; }
+  else if (m > 12) { m = 1; y += 1; }
+  currentDetailMonth = m;
+  currentDetailYear = y;
+  const mSel = document.getElementById('emp-detail-month-select');
+  const ySel = document.getElementById('emp-detail-year-select');
+  if (mSel) mSel.value = String(m);
+  if (ySel) ySel.value = String(y);
+  loadEmployeeDetailData();
+}
+
+function renderEmployeeDetailView(data) {
+  const emp = data.employee || {};
+  const monthly = data.monthly || {};
+  const stats = data.stats || {};
+  const history = data.history || [];
+
+  // Photo or initials
+  const photoEl = document.getElementById('emp-detail-photo');
+  const avatarEl = document.getElementById('emp-detail-avatar');
+  const initials = (emp.name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+  if (emp.photo_url) {
+    if (photoEl) {
+      photoEl.src = emp.photo_url + (emp.photo_url.includes('?') ? '&' : '?') + 't=' + Date.now();
+      photoEl.classList.remove('hidden');
+    }
+    if (avatarEl) avatarEl.classList.add('hidden');
+  } else {
+    if (photoEl) photoEl.classList.add('hidden');
+    if (avatarEl) {
+      avatarEl.textContent = initials;
+      avatarEl.classList.remove('hidden');
+    }
+  }
+
+  // Profile fields
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setText('emp-detail-name', emp.name || '--');
+  setText('emp-detail-code-badge', `#${emp.emp_code || '--'}`);
+  setText('emp-detail-role', `${emp.designation || 'Staff'} • ${emp.department || 'General'}`);
+  setText('emp-detail-shift', `${emp.shift_name || emp.shift_code || 'Standard Shift'} (${emp.shift_start || '09:00'} - ${emp.shift_end || '18:00'})`);
+
+  const statusBadge = document.getElementById('emp-detail-status-badge');
+  if (statusBadge) {
+    statusBadge.textContent = emp.is_active ? 'Active' : 'Inactive';
+    statusBadge.className = emp.is_active
+      ? 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200'
+      : 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500 border border-slate-200';
+  }
+
+  const joinDate = emp.joining_date || emp.created_at || '--';
+  setText('emp-detail-joining', joinDate);
+  setText('emp-detail-tenure', data.tenure_text || '--');
+
+  const emailEl = document.getElementById('emp-detail-email');
+  if (emailEl) {
+    emailEl.textContent = emp.email || 'Not provided';
+    emailEl.href = emp.email ? `mailto:${emp.email}` : '#';
+  }
+
+  const phoneEl = document.getElementById('emp-detail-phone');
+  if (phoneEl) {
+    phoneEl.textContent = emp.phone || 'Not provided';
+    phoneEl.href = emp.phone ? `tel:${emp.phone}` : '#';
+  }
+
+  setText('emp-detail-card-hours', `${emp.card_number || 'No Card'} • ${stats.avg_daily_hours || 0}h/day`);
+
+  // Monthly KPIs
+  setText('emp-detail-month-sub', `${monthly.month_name || ''} • Working days, leave days, WFH & daily attendance`);
+  setText('emp-detail-kpi-working', monthly.working_days ?? '--');
+  setText('emp-detail-kpi-present', monthly.present_count ?? '--');
+  setText('emp-detail-kpi-leave', monthly.absent_count ?? '--');
+  setText('emp-detail-kpi-wfh', monthly.wfh_count ?? '--');
+  setText('emp-detail-kpi-wo', monthly.wo_count ?? '--');
+  setText('emp-detail-kpi-late-rate', `${monthly.late_count || 0} / ${monthly.attendance_rate || 0}%`);
+
+  // Calendar Grid
+  const grid = document.getElementById('emp-detail-calendar-grid');
+  if (grid) {
+    const daysMeta = monthly.days_meta || [];
+    const daysMap = monthly.days || {};
+    if (daysMeta.length === 0) {
+      grid.innerHTML = '<div class="col-span-full text-center text-xs text-slate-400 py-6">No calendar data for this month.</div>';
+    } else {
+      grid.innerHTML = daysMeta.map(dm => {
+        const info = daysMap[String(dm.day)] || daysMap[dm.day] || {};
+        const st = info.status || (dm.is_weekend ? 'WO' : 'A');
+        let cardCls = 'bg-slate-50 border-slate-200 text-slate-700';
+        let badgeCls = 'bg-slate-200 text-slate-700';
+        if (st === 'P') {
+          cardCls = info.is_late ? 'bg-amber-50/60 border-amber-200' : 'bg-emerald-50/60 border-emerald-200';
+          badgeCls = info.is_late ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800';
+        } else if (st === 'A') {
+          cardCls = 'bg-rose-50/60 border-rose-200';
+          badgeCls = 'bg-rose-100 text-rose-700';
+        } else if (st === 'WO') {
+          cardCls = 'bg-amber-50/40 border-amber-200/70';
+          badgeCls = 'bg-amber-100 text-amber-800';
+        } else if (st.startsWith('WFH')) {
+          cardCls = 'bg-indigo-50/60 border-indigo-200';
+          badgeCls = 'bg-indigo-100 text-indigo-800';
+        }
+
+        const inOut = (info.first_in && info.first_in !== '--')
+          ? `<div class="text-[10px] font-mono text-slate-600 mt-1">${escapeHtml(info.first_in)}${info.last_out && info.last_out !== '--' ? ' – ' + escapeHtml(info.last_out) : ''}</div>`
+          : `<div class="text-[10px] text-slate-400 mt-1">${dm.is_weekend ? 'Week Off' : 'No punch'}</div>`;
+
+        return `
+          <div onclick="openChangeStatusModal('${escapeHtml(emp.emp_code)}', '${escapeHtml(emp.name)}', '${escapeHtml(dm.date)}', '${escapeHtml(st)}', '${escapeHtml(info.first_in || '--')}', '${escapeHtml(info.last_out || '--')}')" class="p-2.5 rounded-xl border ${cardCls} hover:shadow-xs transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">${dm.day} <span class="text-[10px] font-medium text-slate-500">${escapeHtml(dm.weekday_short)}</span></span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeCls}">${escapeHtml(st)}</span>
+            </div>
+            ${inOut}
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  // Recent Punch History
+  setText('emp-detail-history-count', `${history.length} day${history.length === 1 ? '' : 's'}`);
+  const histBody = document.getElementById('emp-detail-history-tbody');
+  if (histBody) {
+    if (history.length === 0) {
+      histBody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">No biometric punches recorded in the last 30 days.</td></tr>';
+    } else {
+      histBody.innerHTML = history.map(h => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5 font-mono font-semibold text-slate-800">${escapeHtml(h.date)}</td>
+          <td class="px-4 py-2.5 text-center font-mono text-emerald-700">${escapeHtml(h.first_in)} <span class="text-[10px] text-slate-400">(${escapeHtml(h.first_in_device)})</span></td>
+          <td class="px-4 py-2.5 text-center font-mono text-blue-700">${escapeHtml(h.last_out)} ${h.last_out !== '--' ? `<span class="text-[10px] text-slate-400">(${escapeHtml(h.last_out_device)})</span>` : ''}</td>
+          <td class="px-4 py-2.5 text-center font-semibold text-slate-700">${h.total_punches}</td>
+          <td class="px-4 py-2.5 text-right font-mono font-bold text-slate-800">${escapeHtml(h.duration)}</td>
+        </tr>
+      `).join('');
+    }
+  }
+}
+
+async function uploadEmployeeDetailPhoto(event) {
+  const file = event.target?.files?.[0];
+  if (!file || !currentDetailEmpCode) return;
+
+  const formData = new FormData();
+  formData.append('file', file);
+
+  try {
+    const res = await fetch(`/api/employees/${encodeURIComponent(currentDetailEmpCode)}/photo`, {
+      method: 'POST',
+      body: formData
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || 'Failed to upload photo');
+    }
+    const data = await res.json();
+    showToast('Employee photo updated', 'success');
+    await loadEmployeesData();
+    await loadEmployeeDetailData();
+  } catch (err) {
+    showToast(err.message || 'Photo upload failed', 'error');
+  } finally {
+    if (event.target) event.target.value = '';
+  }
+}
+
+function editEmployeeFromDetail() {
+  if (!currentDetailEmpCode) return;
+  editEmployee(currentDetailEmpCode);
 }

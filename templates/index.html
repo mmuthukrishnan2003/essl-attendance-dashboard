@@ -30,7 +30,7 @@
 
   <!-- Custom CSS -->
 
-  <link rel="stylesheet" href="/static/css/style.css?v=1.7">
+  <link rel="stylesheet" href="/static/css/style.css?v=1.9">
 
   <script>
 
@@ -246,7 +246,7 @@
 
               <span>Biometric Devices</span>
 
-              <span class="ml-auto inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-brand-navy border border-blue-200">4</span>
+              <span class="nav-tab-badge ml-auto inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-brand-navy border border-blue-200">4</span>
 
             </div>
 
@@ -352,23 +352,23 @@
 
     <!-- Top Action Navbar -->
 
-    <header class="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 shadow-xs flex-shrink-0 z-30">
+    <header class="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-3 sm:px-6 lg:px-8 gap-2 shadow-xs flex-shrink-0 z-30">
 
-      <div class="flex items-center space-x-3">
+      <div class="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-1">
 
         <!-- Mobile Sidebar Hamburger Toggle -->
 
-        <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+        <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none flex-shrink-0">
 
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
 
         </button>
 
-        <div>
+        <div class="min-w-0 flex-1">
 
-          <h2 id="topbar-page-title" class="text-base font-bold text-slate-900 leading-tight">Dashboard Overview</h2>
+          <h2 id="topbar-page-title" class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">Dashboard Overview</h2>
 
-          <p id="topbar-page-sub" class="text-xs text-slate-500 hidden sm:block">Live attendance calculation across 4 eSSL devices</p>
+          <p id="topbar-page-sub" class="text-xs text-slate-500 hidden sm:block truncate">Live attendance calculation across 4 eSSL devices</p>
 
         </div>
 
@@ -378,12 +378,13 @@
 
       <!-- Live Clock, Active DB Chip, Zoom Controls & Sync Action -->
 
-      <div class="flex items-center space-x-2 sm:space-x-3">
+      <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
 
         <!-- Global Active Database Status Pill in Header -->
-        <div id="header-db-badge" onclick="switchTab('database')" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-xs cursor-pointer hover:bg-emerald-100 transition select-none" title="Connected Database & Live Sync Status (Click to view DB Explorer)">
-          <span id="header-db-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
-          <span id="header-db-text" class="font-bold truncate max-w-[170px] sm:max-w-none">DB: SQLite (attendance.db)</span>
+        <div id="header-db-badge" onclick="switchTab('database')" class="inline-flex items-center space-x-1.5 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-xs cursor-pointer hover:bg-emerald-100 transition select-none" title="Connected Database & Live Sync Status (Click to view DB Explorer)">
+          <span id="header-db-dot" class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
+          <span id="header-db-text" class="font-bold hidden sm:inline truncate max-w-[170px] sm:max-w-none">DB: SQLite (attendance.db)</span>
+          <span class="sm:hidden text-[11px] font-bold">DB</span>
           <span id="header-db-sync-indicator" class="hidden md:inline-flex items-center text-[10px] font-medium text-emerald-700 bg-white/80 px-1.5 py-0.5 rounded border border-emerald-200">
             <span class="mr-1">⚡</span>Live Synced
           </span>
@@ -400,15 +401,16 @@
         </div>
 
 
-        <button id="btn-header-sync" onclick="syncAllDevices()" class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-brand-navy hover:bg-brand-navyHover text-white shadow-sm transition-all duration-150">
+        <button id="btn-header-sync" onclick="syncAllDevices()" class="inline-flex items-center space-x-1.5 sm:space-x-2 px-2.5 py-1.5 sm:px-3.5 rounded-lg text-xs font-medium bg-brand-navy hover:bg-brand-navyHover text-white shadow-sm transition-all duration-150 whitespace-nowrap flex-shrink-0">
 
-          <svg id="header-sync-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg id="header-sync-icon" class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
 
           </svg>
 
-          <span id="header-sync-text">Sync Devices</span>
+          <span id="header-sync-text" class="hidden sm:inline">Sync Devices</span>
+          <span class="sm:hidden">Sync</span>
 
         </button>
 
@@ -420,7 +422,7 @@
 
     <!-- MAIN CONTAINER (Default 90% Dashboard Size) -->
 
-    <main class="flex-1 overflow-y-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col">
+    <main class="flex-1 overflow-y-auto overflow-x-hidden w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col">
 
 
 
@@ -593,17 +595,13 @@
         <div id="overtime-panel" class="lg:col-span-5 bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
             <!-- Header -->
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
-              <div class="flex items-center space-x-2.5">
-                <div class="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 mb-3">
+              <div class="flex items-center space-x-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shadow-sm flex-shrink-0">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
-                <div>
-                  <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                    <span>Overtime (OT) Summary</span>
-                    <span id="ot-badge-count" class="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded-full">0 Staff</span>
-                    <span id="ot-grand-total" class="text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold px-2 py-0.5 rounded-md shadow-xs">Total: 0h 00m</span>
-                  </h3>
+                <div class="min-w-0">
+                  <h3 class="text-sm font-bold text-slate-800 truncate">Overtime (OT) Summary</h3>
                 </div>
               </div>
               <!-- Date indicator / Date picker / Refresh -->
@@ -674,33 +672,33 @@
 
             <!-- Filter Pills: All | Present | Absent -->
 
-            <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 text-xs">
+            <div class="flex flex-wrap items-center gap-1 rounded-lg border border-slate-200 p-0.5 bg-slate-100 text-xs">
 
-              <button type="button" id="pill-filter-all" onclick="setTodayFilter('ALL')" class="px-3 py-1 rounded-md font-semibold bg-white text-brand-navy shadow-xs transition">
+              <button type="button" id="pill-filter-all" onclick="setTodayFilter('ALL')" class="px-2.5 sm:px-3 py-1 rounded-md font-semibold bg-white text-brand-navy shadow-xs transition">
 
                 All (<span id="pill-count-all">--</span>)
 
               </button>
 
-              <button type="button" id="pill-filter-present" onclick="setTodayFilter('PRESENT')" class="px-3 py-1 rounded-md font-medium text-slate-600 hover:text-emerald-700 transition">
+              <button type="button" id="pill-filter-present" onclick="setTodayFilter('PRESENT')" class="px-2.5 sm:px-3 py-1 rounded-md font-medium text-slate-600 hover:text-emerald-700 transition">
 
                 Present (<span id="pill-count-present">--</span>)
 
               </button>
 
-              <button type="button" id="pill-filter-late" onclick="setTodayFilter('LATE')" class="px-3 py-1 rounded-md font-medium text-slate-600 hover:text-amber-700 transition">
+              <button type="button" id="pill-filter-late" onclick="setTodayFilter('LATE')" class="px-2.5 sm:px-3 py-1 rounded-md font-medium text-slate-600 hover:text-amber-700 transition">
 
                 Late (<span id="pill-count-late">--</span>)
 
               </button>
 
-              <button type="button" id="pill-filter-absent" onclick="setTodayFilter('ABSENT')" class="px-3 py-1 rounded-md font-medium text-slate-600 hover:text-rose-700 transition">
+              <button type="button" id="pill-filter-absent" onclick="setTodayFilter('ABSENT')" class="px-2.5 sm:px-3 py-1 rounded-md font-medium text-slate-600 hover:text-rose-700 transition">
 
                 Absent (<span id="pill-count-absent">--</span>)
 
               </button>
 
-              <button type="button" id="pill-filter-wfh" onclick="setTodayFilter('WFH')" class="px-3 py-1 rounded-md font-medium text-slate-600 hover:text-emerald-700 transition">
+              <button type="button" id="pill-filter-wfh" onclick="setTodayFilter('WFH')" class="px-2.5 sm:px-3 py-1 rounded-md font-medium text-slate-600 hover:text-emerald-700 transition">
 
                 WFH (<span id="pill-count-wfh">--</span>)
 
@@ -710,7 +708,7 @@
 
 
 
-            <input type="text" id="dashboard-search-input" onkeyup="filterTodayTable()" placeholder="Search employee..." class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-brand-navy">
+            <input type="text" id="dashboard-search-input" onkeyup="filterTodayTable()" placeholder="Search employee..." class="w-full sm:w-auto px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-brand-navy">
 
             
 
@@ -882,16 +880,16 @@
 
           <!-- Export Actions -->
 
-          <div class="flex items-end space-x-2 pt-2 lg:pt-0">
+          <div class="flex flex-wrap items-center gap-2 pt-2 lg:pt-0">
 
-            <button type="button" onclick="refreshReportsView()" id="btn-refresh-reports-view" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-xs transition" title="Refresh daily attendance records and punch calculations">
-              <svg id="reports-refresh-icon" class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            <button type="button" onclick="refreshReportsView()" id="btn-refresh-reports-view" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-xs transition whitespace-nowrap" title="Refresh daily attendance records and punch calculations">
+              <svg id="reports-refresh-icon" class="w-4 h-4 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
               <span id="reports-refresh-text">Refresh</span>
             </button>
 
-            <button onclick="exportExcel()" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition" title="Download Excel for selected date range">
+            <button onclick="exportExcel()" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition whitespace-nowrap" title="Download Excel for selected date range">
 
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
 
               <span>Export Excel</span>
 
@@ -899,9 +897,9 @@
 
 
 
-            <button onclick="exportCSV()" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-800 text-white shadow-sm transition" title="Download CSV for selected date range">
+            <button onclick="exportCSV()" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-800 text-white shadow-sm transition whitespace-nowrap" title="Download CSV for selected date range">
 
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
 
               <span>CSV</span>
 
@@ -909,9 +907,9 @@
 
 
 
-            <button onclick="window.print()" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 hover:bg-slate-100 text-slate-700 transition">
+            <button onclick="window.print()" class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 hover:bg-slate-100 text-slate-700 transition whitespace-nowrap">
 
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
 
               <span>Print</span>
 
@@ -929,7 +927,7 @@
 
         <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2">
 
-          <div class="flex items-center space-x-4">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
 
             <span>Report Date: <strong id="report-banner-date" class="text-slate-800">--</strong></span>
 
@@ -1026,11 +1024,11 @@
       <div id="monthly-subview-muster" class="space-y-5">
       
       <!-- Top Action Bar & Month Navigator -->
-      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <div class="flex items-center space-x-2">
+          <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-base font-bold text-slate-800">Monthly Attendance Report &amp; Muster Roll</h2>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-brand-navy border border-blue-200">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-brand-navy border border-blue-200 whitespace-nowrap">
               Days 1–31 Matrix
             </span>
           </div>
@@ -1103,10 +1101,10 @@
 
       <!-- Filters & Legend Row -->
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
           
           <!-- Shift -->
-          <div class="w-48">
+          <div class="w-full sm:w-48">
             <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Shift</label>
             <select id="monthly-shift-select" onchange="loadMonthlyAttendanceData()" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-brand-navy bg-white">
               <option value="ALL">All Shifts</option>
@@ -1119,32 +1117,32 @@
             </select>
           </div>
           <!-- Search -->
-          <div class="w-52">
+          <div class="w-full sm:w-52">
             <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Search Employee</label>
             <input type="text" id="monthly-search-input" onkeyup="filterMonthlyTableLocal()" placeholder="Name or Emp Code..." class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-brand-navy">
           </div>
 
           <!-- View Mode: First IN / Last OUT vs Status (P/A) -->
-          <div>
+          <div class="w-full sm:w-auto">
             <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Display Mode</label>
-            <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 text-xs shadow-xs">
-              <button type="button" id="btn-monthly-mode-inout" onclick="setMonthlyGridMode('inout')" class="px-3 py-1 rounded-md font-bold text-brand-navy bg-white border border-blue-200 shadow-xs transition flex items-center space-x-1">
+            <div class="flex flex-wrap gap-1 rounded-lg border border-slate-200 p-0.5 bg-slate-100 text-xs shadow-xs">
+              <button type="button" id="btn-monthly-mode-inout" onclick="setMonthlyGridMode('inout')" class="px-2.5 sm:px-3 py-1 rounded-md font-bold text-brand-navy bg-white border border-blue-200 shadow-xs transition flex items-center space-x-1">
                 <span>⏱️ Per-Day First IN &amp; Last OUT</span>
               </button>
-              <button type="button" id="btn-monthly-mode-status" onclick="setMonthlyGridMode('status')" class="px-3 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition flex items-center space-x-1">
+              <button type="button" id="btn-monthly-mode-status" onclick="setMonthlyGridMode('status')" class="px-2.5 sm:px-3 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition flex items-center space-x-1">
                 <span>🔤 Status Only (P / A)</span>
               </button>
             </div>
           </div>
 
           <!-- Quick Action to Change Status & Declare Full Day Leave -->
-          <div>
+          <div class="w-full sm:w-auto">
             <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Mark Attendance</label>
-            <div class="flex items-center space-x-2">
-              <button type="button" onclick="openFullDayLeaveForAllModal()" class="px-3.5 py-1 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-xs transition flex items-center space-x-1.5 cursor-pointer" title="Select a date and change / declare full day leave (or holiday) for ALL employees">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openFullDayLeaveForAllModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-xs transition flex items-center space-x-1.5 cursor-pointer" title="Select a date and change / declare full day leave (or holiday) for ALL employees">
                 <span>🏖️ Full Day Leave (All)</span>
               </button>
-              <button type="button" onclick="openBulkStatusModalFromToolbar()" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition flex items-center space-x-1.5 cursor-pointer" title="Change individual employee attendance to WFH, Present, Absent, etc.">
+              <button type="button" onclick="openBulkStatusModalFromToolbar()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition flex items-center space-x-1.5 cursor-pointer" title="Change individual employee attendance to WFH, Present, Absent, etc.">
                 <span>🏠 Change Status</span>
               </button>
             </div>
@@ -1610,6 +1608,169 @@
       </div>
 
 
+
+    </div>
+
+
+
+    <!-- TAB 3B: EMPLOYEE DETAILS PAGE -->
+    <div id="view-employee-detail" class="tab-view hidden space-y-5">
+
+      <!-- Top Navigation & Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="switchTab('employees')" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-xs transition cursor-pointer">
+          <span>&larr;</span>
+          <span>Back to Employees</span>
+        </button>
+        <div class="flex items-center space-x-2">
+          <button type="button" onclick="editEmployeeFromDetail()" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-brand-navy hover:bg-brand-navyHover text-white shadow-sm transition cursor-pointer">
+            <span>Edit Profile</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Employee Profile Hero Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center gap-6">
+          <!-- Photo + Upload -->
+          <div class="flex flex-col items-center sm:items-start shrink-0">
+            <div class="relative group">
+              <img id="emp-detail-photo" src="" alt="Employee Photo" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-slate-200 shadow-sm hidden bg-slate-100">
+              <div id="emp-detail-avatar" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-brand-navy to-blue-700 text-white flex items-center justify-center text-3xl font-bold border-2 border-slate-200 shadow-sm">
+                --
+              </div>
+              <button type="button" onclick="document.getElementById('emp-detail-photo-input').click()" title="Upload Employee Photo" class="absolute -bottom-2 -right-2 px-2.5 py-1 rounded-lg bg-white border border-slate-300 shadow-md text-[11px] font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                📷 Photo
+              </button>
+              <input type="file" id="emp-detail-photo-input" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" onchange="uploadEmployeeDetailPhoto(event)">
+            </div>
+          </div>
+
+          <!-- Primary Info & Contact Grid -->
+          <div class="flex-1 min-w-0 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 id="emp-detail-name" class="text-xl font-extrabold text-slate-900">--</h2>
+                  <span id="emp-detail-code-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">#--</span>
+                  <span id="emp-detail-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Active</span>
+                </div>
+                <p id="emp-detail-role" class="text-xs text-slate-500 mt-1">-- &bull; --</p>
+              </div>
+              <div class="text-left sm:text-right">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Assigned Shift</span>
+                <span id="emp-detail-shift" class="text-xs font-semibold text-brand-navy">--</span>
+              </div>
+            </div>
+
+            <!-- Metadata Grid: Joining Date, Email, Mobile, Biometric Card -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 text-xs">
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Joining Date</span>
+                <div class="flex items-center justify-between mt-1">
+                  <span id="emp-detail-joining" class="font-bold text-slate-800">--</span>
+                  <span id="emp-detail-tenure" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-brand-navy">--</span>
+                </div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Email ID</span>
+                <a id="emp-detail-email" href="#" class="font-semibold text-slate-800 hover:text-brand-navy truncate block mt-1">--</a>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Mobile Number</span>
+                <a id="emp-detail-phone" href="#" class="font-semibold text-slate-800 hover:text-brand-navy truncate block mt-1">--</a>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">RFID / Avg Hours (30d)</span>
+                <span id="emp-detail-card-hours" class="font-semibold text-slate-800 block mt-1">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Working Month Details & Leave Days -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Working Month Details &amp; Leave Days</h3>
+            <p id="emp-detail-month-sub" class="text-xs text-slate-500">Monthly attendance breakdown, leave days, and daily punch log</p>
+          </div>
+          <div class="inline-flex items-center rounded-lg border border-slate-200 p-0.5 bg-slate-50 shadow-xs self-start sm:self-auto">
+            <button type="button" onclick="navigateEmployeeDetailMonth(-1)" class="px-2.5 py-1 rounded-md hover:bg-white text-slate-700 font-bold text-xs cursor-pointer">&larr; Prev</button>
+            <select id="emp-detail-month-select" onchange="loadEmployeeDetailMonth()" class="px-2 py-1 text-xs font-semibold text-slate-800 bg-transparent border-0 focus:ring-0 cursor-pointer">
+              <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+              <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+              <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+            </select>
+            <select id="emp-detail-year-select" onchange="loadEmployeeDetailMonth()" class="px-2 py-1 text-xs font-semibold text-slate-800 bg-transparent border-0 focus:ring-0 cursor-pointer">
+              <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
+            </select>
+            <button type="button" onclick="navigateEmployeeDetailMonth(1)" class="px-2.5 py-1 rounded-md hover:bg-white text-slate-700 font-bold text-xs cursor-pointer">Next &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Monthly KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Working Days</p>
+            <p id="emp-detail-kpi-working" class="text-xl font-extrabold text-slate-800 mt-1">--</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <p class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">Present Days</p>
+            <p id="emp-detail-kpi-present" class="text-xl font-extrabold text-emerald-700 mt-1">--</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200">
+            <p class="text-[10px] font-bold text-rose-700 uppercase tracking-wider">Leave / Absent</p>
+            <p id="emp-detail-kpi-leave" class="text-xl font-extrabold text-rose-600 mt-1">--</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200">
+            <p class="text-[10px] font-bold text-indigo-700 uppercase tracking-wider">WFH Days</p>
+            <p id="emp-detail-kpi-wfh" class="text-xl font-extrabold text-indigo-700 mt-1">--</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+            <p class="text-[10px] font-bold text-amber-700 uppercase tracking-wider">Week Offs (WO)</p>
+            <p id="emp-detail-kpi-wo" class="text-xl font-extrabold text-amber-700 mt-1">--</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-orange-50/70 border border-orange-200">
+            <p class="text-[10px] font-bold text-orange-700 uppercase tracking-wider">Late / Rate</p>
+            <p id="emp-detail-kpi-late-rate" class="text-xl font-extrabold text-orange-700 mt-1">--</p>
+          </div>
+        </div>
+
+        <!-- Daily Month Grid -->
+        <div>
+          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Daily Attendance Calendar (Click any day to update status)</p>
+          <div id="emp-detail-calendar-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent 30-Day Punch History -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">Recent Punch History (Last 30 Days)</h3>
+          <span id="emp-detail-history-count" class="text-xs text-slate-500">0 days</span>
+        </div>
+        <div class="table-scroll-body max-h-[360px]">
+          <table class="min-w-full divide-y divide-slate-200 text-xs">
+            <thead class="bg-slate-50 text-slate-600 font-semibold sticky-table-header">
+              <tr>
+                <th class="px-4 py-3 text-left">Date</th>
+                <th class="px-4 py-3 text-center">First IN</th>
+                <th class="px-4 py-3 text-center">Last OUT</th>
+                <th class="px-4 py-3 text-center">Total Punches</th>
+                <th class="px-4 py-3 text-right">Duration</th>
+              </tr>
+            </thead>
+            <tbody id="emp-detail-history-tbody" class="divide-y divide-slate-100 bg-white">
+              <tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">Loading punch history...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
     </div>
 
@@ -2401,10 +2562,6 @@
     <footer class="bg-white border-t border-slate-200 py-3 mt-auto -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
         <p>&copy; Centizen IT Services &amp; Solutions &bull; Biometric Attendance Portal</p>
-        <div class="flex items-center space-x-4">
-          <span>Integrated Devices: <strong>4 eSSL Units</strong></span>
-          <span>Office Portal: <strong class="text-brand-navy font-semibold">Office LAN Portal</strong></span>
-        </div>
       </div>
     </footer>
   </main>
@@ -2633,11 +2790,23 @@
 
 
 
-        <div>
+        <div class="grid grid-cols-2 gap-3">
 
-          <label class="block font-semibold text-slate-700 mb-1">RFID / Card Number (Optional)</label>
+          <div>
 
-          <input type="text" id="emp-form-card" placeholder="e.g. 00054321" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-brand-navy">
+            <label class="block font-semibold text-slate-700 mb-1">Joining Date</label>
+
+            <input type="date" id="emp-form-joining-date" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-brand-navy">
+
+          </div>
+
+          <div>
+
+            <label class="block font-semibold text-slate-700 mb-1">RFID / Card Number (Optional)</label>
+
+            <input type="text" id="emp-form-card" placeholder="e.g. 00054321" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-brand-navy">
+
+          </div>
 
         </div>
 
@@ -3249,7 +3418,7 @@
     </div>
 
 
-  <script src="/static/js/app.js?v=20261119_v11"></script>
+  <script src="/static/js/app.js?v=20261129_v2"></script>
 
 </body>
 
