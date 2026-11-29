@@ -7331,6 +7331,7 @@ function renderEmployeeDetailView(data) {
   // Photo or initials
   const photoEl = document.getElementById('emp-detail-photo');
   const avatarEl = document.getElementById('emp-detail-avatar');
+  const resetPhotoBtn = document.getElementById('btn-emp-detail-reset-photo');
   const initials = (emp.name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
   if (emp.photo_url) {
     if (photoEl) {
@@ -7338,12 +7339,14 @@ function renderEmployeeDetailView(data) {
       photoEl.classList.remove('hidden');
     }
     if (avatarEl) avatarEl.classList.add('hidden');
+    if (resetPhotoBtn) resetPhotoBtn.classList.remove('hidden');
   } else {
     if (photoEl) photoEl.classList.add('hidden');
     if (avatarEl) {
       avatarEl.textContent = initials;
       avatarEl.classList.remove('hidden');
     }
+    if (resetPhotoBtn) resetPhotoBtn.classList.add('hidden');
   }
 
   // Profile fields
@@ -7486,4 +7489,22 @@ async function uploadEmployeeDetailPhoto(event) {
 function editEmployeeFromDetail() {
   if (!currentDetailEmpCode) return;
   editEmployee(currentDetailEmpCode);
+}
+
+async function resetEmployeeDetailPhoto() {
+  if (!currentDetailEmpCode) return;
+  try {
+    const res = await fetch(`/api/employees/${encodeURIComponent(currentDetailEmpCode)}/photo`, {
+      method: 'DELETE'
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || 'Failed to reset photo');
+    }
+    showToast('Employee photo reset to default', 'success');
+    await loadEmployeesData();
+    await loadEmployeeDetailData();
+  } catch (err) {
+    showToast(err.message || 'Could not reset photo', 'error');
+  }
 }

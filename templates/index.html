@@ -1632,8 +1632,8 @@
       <!-- Employee Profile Hero Card -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
         <div class="flex flex-col md:flex-row md:items-center gap-6">
-          <!-- Photo + Upload -->
-          <div class="flex flex-col items-center sm:items-start shrink-0">
+          <!-- Photo + Upload / Set Default -->
+          <div class="flex flex-col items-center shrink-0 gap-2">
             <div class="relative group">
               <img id="emp-detail-photo" src="" alt="Employee Photo" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-slate-200 shadow-sm hidden bg-slate-100">
               <div id="emp-detail-avatar" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-brand-navy to-blue-700 text-white flex items-center justify-center text-3xl font-bold border-2 border-slate-200 shadow-sm">
@@ -1644,6 +1644,9 @@
               </button>
               <input type="file" id="emp-detail-photo-input" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" onchange="uploadEmployeeDetailPhoto(event)">
             </div>
+            <button type="button" id="btn-emp-detail-reset-photo" onclick="resetEmployeeDetailPhoto()" title="Reset photo to default avatar" class="hidden mt-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-[11px] font-semibold transition cursor-pointer">
+              Set Default
+            </button>
           </div>
 
           <!-- Primary Info -->
@@ -3399,7 +3402,7 @@
     </div>
 
 
-  <script src="/static/js/app.js?v=20261129_v5"></script>
+  <script src="/static/js/app.js?v=20261129_v6"></script>
 
 </body>
 
